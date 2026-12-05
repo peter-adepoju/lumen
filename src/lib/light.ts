@@ -17,14 +17,13 @@ export interface Light {
   detail: string;
 }
 
-/** Every day with some learning: a session or review counts fully; practice, games and reading count too. */
+/** Every day with some learning: a session or review counts fully; practice, games and journal entries count too. */
 export function learningDays(d: Partial<Docs>): { full: Set<string>; any: Set<string> } {
   const full = new Set((d.stats?.sessions ?? []).map(s => s.day));
   const any = new Set(full);
   (d.drills ?? []).forEach(x => any.add(x.day));
   (d.games ?? []).forEach(x => any.add(x.day));
   (d.journal ?? []).forEach(x => any.add(x.day));
-  Object.values(d.reading ?? {}).forEach(r => { if (r?.day && r.readToday?.length) any.add(r.day); });
   return { full, any };
 }
 
@@ -32,7 +31,7 @@ const between = (a: string, b: string) => Math.round((Date.parse(b + "T12:00:00Z
 
 /**
  * How the light behaves:
- * - A session today: shining (full brightness). Practice, a game or reading without a session: lit (a little less).
+ * - A session today: shining (full brightness). Practice or a game without a session: lit (a little less).
  * - Learned yesterday but not yet today: still bright, waiting for you.
  * - Each full day missed dims it: about two thirds after 1 day, half after 2, a third after 3,
  *   and after a week it is an ember. It never goes out completely, and one session relights it.

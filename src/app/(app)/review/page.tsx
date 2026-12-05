@@ -26,7 +26,7 @@ export default function Review() {
   const s = useStore();
   const p = s.get("profile")!;
   const [day] = useState(() => today());
-  const w = weekSummary({ stats: s.get("stats"), drills: s.get("drills"), reading: s.get("reading"), library: s.get("library"), progress: s.get("progress") }, day);
+  const w = weekSummary({ stats: s.get("stats"), drills: s.get("drills"), cards: s.get("cards"), progress: s.get("progress") }, day);
   const saved = (s.get("journal") ?? []).find(j => j.day === day && j.area === "review");
   const doneToday = (s.get("stats")?.sessions ?? []).some(x => x.day === day && x.area === "review");
   const [answers, setAnswers] = useState<Record<string, string>>({});
@@ -52,7 +52,7 @@ export default function Review() {
               <ul className="flex flex-col">{w.areas.map(a => <li key={a.area} className="flex justify-between border-t border-border py-2 text-[14px] first:border-t-0"><span>{name(a.area)}</span><span className="text-muted">{a.sessions} session{a.sessions === 1 ? "" : "s"}</span></li>)}</ul>
             ) : <p className="text-[13.5px] text-muted">No sessions this week. That&apos;s fine: today is a fresh start.</p>}
             <p className="border-t border-border pt-3 text-[13px] text-muted">
-              {[w.quizzes.out ? `Quizzes: ${w.quizzes.right} of ${w.quizzes.out} right` : "", w.highlights ? `${w.highlights} highlight${w.highlights === 1 ? "" : "s"}` : "", w.finished ? `${w.finished} book${w.finished === 1 ? "" : "s"} finished` : "", w.picksDone ? `${w.picksDone} pick${w.picksDone === 1 ? "" : "s"} finished` : ""].filter(Boolean).join(" · ") || "Practice, reading and picks you finish show up here."}
+              {[w.quizzes.out ? `Quizzes: ${w.quizzes.right} of ${w.quizzes.out} right` : "", w.cards ? `${w.cards} new flashcard${w.cards === 1 ? "" : "s"}` : "", w.picksDone ? `${w.picksDone} pick${w.picksDone === 1 ? "" : "s"} finished` : ""].filter(Boolean).join(" · ") || "Practice, flashcards and picks you finish show up here."}
             </p>
           </Card>
 

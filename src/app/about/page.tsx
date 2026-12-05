@@ -12,7 +12,6 @@ export default function About() {
       <ul className="list-disc pl-5">
         <li>A short daily session for one focus area: a warm-up, something to learn, a practice exercise with feedback, and a private reflection.</li>
         <li>Real, checked recommendations you watch, listen to and read inside Lumen, and it remembers where you stopped.</li>
-        <li>A library with a book-like reader, highlights, notes and exports; free classics from Project Gutenberg.</li>
         <li>Flashcards, brain drills, quizzes and games; a weekly review; progress you can see.</li>
         <li>A short daily news brief from sources you trust, and a few films or series for your time off.</li>
       </ul>

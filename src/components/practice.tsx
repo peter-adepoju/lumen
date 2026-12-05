@@ -63,7 +63,7 @@ export function Flashcards({ areas }: { areas: Area[] }) {
     const prev = previewIntervals(cur, day);
     return (
       <Card className="flex flex-col gap-3">
-        <div className="flex items-center justify-between text-[12.5px] text-muted"><span>{cur.area === "books" ? `From ${cur.source ?? "your books"}` : areas.find(a => a.id === cur.area)?.name ?? "Card"} · {due.length} left</span><button className="underline underline-offset-4" onClick={() => setReviewing(false)}>Stop</button></div>
+        <div className="flex items-center justify-between text-[12.5px] text-muted"><span>{areas.find(a => a.id === cur.area)?.name ?? "Card"} · {due.length} left</span><button className="underline underline-offset-4" onClick={() => setReviewing(false)}>Stop</button></div>
         <button onClick={() => setFlipped(f => !f)} className="grid min-h-[180px] place-items-center rounded-[14px] border border-border bg-surface p-5 text-center" aria-label={flipped ? "Show the front" : "Show the answer"}>
           <span className="flex flex-col gap-2">
             <span className="font-display text-[26px] leading-tight">{cur.front}</span>

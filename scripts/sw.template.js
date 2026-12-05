@@ -1,7 +1,7 @@
 // Lumen's service worker: makes the app open and work offline.
 // Generated into public/sw.js by scripts/build-sw.mjs with a new version on every build.
 const VERSION = "__VERSION__";
-const PAGES = ["/today", "/learn", "/library", "/practice", "/progress", "/you", "/unwind", "/news", "/review", "/play", "/session", "/setup"];
+const PAGES = ["/today", "/learn", "/practice", "/progress", "/you", "/unwind", "/news", "/review", "/play", "/session", "/setup"];
 const SHELL = `lumen-shell-${VERSION}`, STATIC = "lumen-static", RUNTIME = `lumen-runtime-${VERSION}`;
 
 // Saves each page and every script and style it needs, so all of Lumen opens offline after one visit.
@@ -34,7 +34,7 @@ self.addEventListener("fetch", e => {
   if (url.pathname.startsWith("/api/")) return; // sign-in, link checks and book search always go to the network
 
   // Built files never change once published: cache first.
-  if (url.pathname.startsWith("/_next/static/") || url.pathname.startsWith("/pdfjs/")) {
+  if (url.pathname.startsWith("/_next/static/")) {
     e.respondWith(caches.open(STATIC).then(async c => (await c.match(req)) ?? fetch(req).then(r => { if (r.ok) c.put(req, r.clone()); return r; })));
     return;
   }
@@ -45,13 +45,10 @@ self.addEventListener("fetch", e => {
       try {
         const r = await fetch(req);
         if (r.ok && PAGES.includes(url.pathname)) (await caches.open(SHELL)).put(url.pathname, r.clone());
-        else if (r.ok && url.pathname.startsWith("/read/")) (await caches.open(RUNTIME)).put(url.pathname, r.clone());
         return r;
       } catch {
-        const shell = await caches.open(SHELL), rt = await caches.open(RUNTIME);
-        return (await shell.match(url.pathname)) ?? (await rt.match(url.pathname))
-          ?? (url.pathname.startsWith("/read/") ? (await rt.keys()).length ? rt.match((await rt.keys())[0]) : undefined : undefined)
-          ?? (await shell.match("/today")) ?? Response.error();
+        const shell = await caches.open(SHELL);
+        return (await shell.match(url.pathname)) ?? (await shell.match("/today")) ?? Response.error();
       }
     })());
     return;

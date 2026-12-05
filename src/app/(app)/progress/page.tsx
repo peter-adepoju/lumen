@@ -19,7 +19,7 @@ function YourLight() {
   const s = useStore();
   const l = useLight();
   const [day] = useState(() => today());
-  const { full, any } = learningDays({ stats: s.get("stats"), drills: s.get("drills"), games: s.get("games"), journal: s.get("journal"), reading: s.get("reading") });
+  const { full, any } = learningDays({ stats: s.get("stats"), drills: s.get("drills"), games: s.get("games"), journal: s.get("journal") });
   const days = Array.from({ length: 7 }, (_, i) => addDays(day, i - 6));
   return (
     <Card className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
@@ -28,7 +28,7 @@ function YourLight() {
         <div><p className="font-display text-[26px] leading-tight">{l.label}</p><p className="text-[13.5px] text-muted">{l.detail}</p></div>
         <div className="flex gap-1.5" role="img" aria-label={`Learned on ${l.week} of the last 7 days`}>
           {days.map(d => (
-            <span key={d} title={`${new Date(d + "T12:00:00").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "short" })}: ${full.has(d) ? "session" : any.has(d) ? "practice or reading" : "no learning"}`}
+            <span key={d} title={`${new Date(d + "T12:00:00").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "short" })}: ${full.has(d) ? "session" : any.has(d) ? "practice or a game" : "no learning"}`}
               className={cn("flex h-7 flex-1 items-center justify-center rounded-[6px] border text-[10.5px]", full.has(d) ? "border-gold bg-gold text-on-primary" : any.has(d) ? "border-gold bg-[var(--gold-soft)]" : "border-border text-muted")}>
               {new Date(d + "T12:00:00").toLocaleDateString("en-GB", { weekday: "narrow" })}
             </span>
@@ -37,7 +37,7 @@ function YourLight() {
         <details className="text-[13px] text-muted">
           <summary className="cursor-pointer text-fg">How your light works</summary>
           <ul className="mt-2 flex list-disc flex-col gap-1 pl-5">
-            <li>A session (or the Sunday review) today makes it <strong className="text-fg">shine</strong>. Practice, a game or reading without a session keeps it <strong className="text-fg">lit</strong>, a little less bright.</li>
+            <li>A session (or the Sunday review) today makes it <strong className="text-fg">shine</strong>. Practice or a game without a session keeps it <strong className="text-fg">lit</strong>, a little less bright.</li>
             <li>If you learned yesterday, it waits for you, still bright.</li>
             <li>Each full day you miss dims it: about two thirds after one day, half after two, a third after three. After a week it is an ember.</li>
             <li>It never goes out. One session relights it.</li>
@@ -96,11 +96,8 @@ export default function Progress() {
   const drills = s.get("drills") ?? [];
   const feedback = s.get("feedback") ?? [];
   const added = s.get("added") ?? [];
-  const lib = s.get("library") ?? [];
-  const reading = s.get("reading") ?? {};
   const cards = s.get("cards") ?? [];
   const t = tastes(feedback);
-  const highlights = Object.values(reading).reduce((n, r) => n + (r?.hl?.length ?? 0), 0);
   const minutes = sessions.reduce((n, x) => n + x.minutes, 0);
   const name = (id: string) => p.areas.find(a => a.id === id)?.name ?? id;
   const quizzes = drills.filter(d => d.kind === "quiz");
@@ -116,7 +113,7 @@ export default function Progress() {
         <Tile label="Streak" value={String(stats ? currentStreak(stats, day) : 0)} sub={`Best ${stats?.best ?? 0} days`} />
         <Tile label="Lumens" value={(stats?.lumens ?? 0).toLocaleString("en-GB")} sub={lv.next ? `${lv.name} · ${lv.toNext.toLocaleString("en-GB")} to ${lv.next}` : lv.name} />
         <Tile label="Sessions" value={String(sessions.length)} sub={`${Math.round(minutes / 6) / 10} hours in all`} />
-        <Tile label="Reading" value={String(lib.filter(b => b.shelf === "finished").length)} sub={`books finished · ${highlights} highlights`} />
+        <Tile label="Flashcards" value={String(cards.length)} sub={`${drills.length} drills and quizzes played`} />
       </div>
 
       <div className="mt-3.5 flex flex-col gap-3.5 lg:mt-6 lg:grid lg:grid-cols-2 lg:items-start lg:gap-8">

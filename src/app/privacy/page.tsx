@@ -7,13 +7,13 @@ const A = ({ href, children }: { href: string; children: string }) => <a href={h
 
 export default function Privacy() {
   return (
-    <PublicPage title="Privacy policy" updated="13 November 2026">
+    <PublicPage title="Privacy policy" updated="5 December 2026">
       <p>Lumen is built so that your data stays yours. In short: what you do in Lumen is saved in your own Google Drive and on your own device. Lumen does not run a database of its own, does not sell or share your data, and shows no ads.</p>
 
       <H2>What Lumen stores, and where</H2>
       <ul className="list-disc pl-5">
         <li><strong>On your device:</strong> a working copy of your Lumen data (in your browser&apos;s storage), so the app is fast and works offline.</li>
-        <li><strong>In your Google Drive</strong>, if you sign in with Google: a folder called <em>Lumen</em> with the same data as small files: your areas and goal, settings, saved and added links, ratings and blocks, progress, journal entries and reflections, streak and scores, flashcards, news and film picks, and your library (books you add and your highlights, notes and bookmarks).</li>
+        <li><strong>In your Google Drive</strong>, if you sign in with Google: a folder called <em>Lumen</em> with the same data as small files: your areas and goal, settings, saved and added links, ratings and blocks, progress, journal entries and reflections, streak and scores, flashcards, and news and film picks.</li>
         <li><strong>Your Gemini key</strong>, if you add one, is saved with your settings on your device and in your Drive folder. It is used only from your device to call Google&apos;s Gemini service, and is never sent to Lumen&apos;s server.</li>
       </ul>
       <p>If you choose &quot;Continue on this device&quot;, nothing goes to Google Drive and your data stays only on that device.</p>
@@ -29,7 +29,6 @@ export default function Privacy() {
       <H2>What Lumen&apos;s server sees</H2>
       <ul className="list-disc pl-5">
         <li><strong>Link checks:</strong> before a link is shown to you, the server checks that it is real by asking the site (for example YouTube or Open Library) for its public title. It sees only the public link, not who you are.</li>
-        <li><strong>Free classics:</strong> book searches and downloads from Project Gutenberg pass through the server.</li>
         <li><strong>News:</strong> for your daily brief, the names of the news topics you follow (and the websites you trust for them) pass through the server to Google News, which returns public headlines. Nothing about you is sent with them, and nothing is kept.</li>
         <li><strong>Hosting:</strong> Lumen runs on Vercel, which keeps standard technical logs (such as IP address and pages requested) for security and reliability. Lumen adds no analytics or tracking.</li>
       </ul>

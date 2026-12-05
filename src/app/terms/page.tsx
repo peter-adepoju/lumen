@@ -11,7 +11,7 @@ export default function Terms() {
       <H2>Using Lumen</H2>
       <ul className="list-disc pl-5">
         <li>You must be 16 or older.</li>
-        <li>Use Lumen lawfully. Add only books and files you have the right to use.</li>
+        <li>Use Lumen lawfully. Add only links and content you have the right to use.</li>
         <li>You are responsible for your Google account and your Gemini key, including any use of Google&apos;s services under their own terms.</li>
       </ul>
       <H2>Recommendations and AI</H2>

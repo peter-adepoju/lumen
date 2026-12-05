@@ -5,11 +5,11 @@ import { today } from "@/lib/recs";
 import { useStore } from "@/lib/store/store";
 import { cn } from "./ui";
 
-/** Your light as it stands now, from your sessions, practice, games and reading. */
+/** Your light as it stands now, from your sessions, practice and games. */
 export function useLight(): Light {
   const s = useStore();
   const [day] = useState(() => today());
-  return light({ stats: s.get("stats"), drills: s.get("drills"), games: s.get("games"), journal: s.get("journal"), reading: s.get("reading") }, day);
+  return light({ stats: s.get("stats"), drills: s.get("drills"), games: s.get("games"), journal: s.get("journal") }, day);
 }
 
 /** The orb, glowing as brightly as you've earned. */

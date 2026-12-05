@@ -12,9 +12,9 @@ export type Mode = "google" | "device";
 export type SyncState = "device" | "syncing" | "synced" | "offline" | "reconnect" | "error";
 
 /** The account's own setup: when a new device joins, Drive's copy of these wins over the device's. */
-const SETUP_DOCS = new Set<DocName>(["profile", "ai", "newsSources", "readerSettings"]);
+const SETUP_DOCS = new Set<DocName>(["profile", "ai", "newsSources"]);
 
-const DOCS: DocName[] = ["profile", "ai", "blocked", "added", "picks", "feedback", "progress", "journal", "stats", "library", "reading", "readerSettings", "cards", "drills", "news", "newsSources", "unwind", "games"];
+const DOCS: DocName[] = ["profile", "ai", "blocked", "added", "picks", "feedback", "progress", "journal", "stats", "cards", "drills", "news", "newsSources", "unwind", "games"];
 const file = (n: DocName) => `${n}.json`;
 
 let token: { value: string; expiresAt: number } | null = null;
@@ -26,6 +26,17 @@ async function accessToken(): Promise<string> {
   const j = await res.json();
   token = { value: j.accessToken, expiresAt: j.expiresAt };
   return token.value;
+}
+
+/**
+ * Lumen used to have a library of books. It was removed; this frees the space its books
+ * (including whole PDFs) took on the device. The copies in the person's Drive are left alone.
+ */
+async function dropOldLibrary() {
+  try {
+    const old = (await idb.keys()).filter(k => k.startsWith("book:") || k.startsWith("file:") || ["doc:library", "doc:reading", "doc:readerSettings"].includes(k));
+    for (const k of old) await idb.del(k);
+  } catch {}
 }
 
 class Store {
@@ -54,6 +65,7 @@ class Store {
     (await idb.get<DocName[]>("dirty") ?? []).forEach(n => this.dirty.add(n));
     this.loaded = true;
     this.emit();
+    void dropOldLibrary();
     if (typeof window !== "undefined") window.addEventListener("online", () => this.sync());
     if (this.mode === "google") this.sync();
   }
