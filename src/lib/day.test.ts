@@ -2,9 +2,9 @@ import { describe, expect, it } from "vitest";
 import { dailyTasks, taskProgress, type DayInput } from "./day";
 
 const base: DayInput = {
-  steps: { "Today's reading": true, "Practise": true, "News brief": true, "Unwind picks": true, "Games": true },
+  steps: { "Practise": true, "News brief": true, "Unwind picks": true, "Games": true },
   reviewDay: false, reviewed: false, focusName: "Focus", sessionDone: false, sessionSteps: ["Warm-up", "Learn"],
-  dueCount: 0, hasCards: false, book: null, readingDone: false, hasNews: false, unwind: false,
+  dueCount: 0, hasCards: false, hasNews: false, unwind: false,
 };
 
 describe("dailyTasks", () => {
@@ -27,15 +27,9 @@ describe("dailyTasks", () => {
     expect(dailyTasks({ ...base, hasCards: false }).some(t => t.key === "cards")).toBe(false);
   });
 
-  it("adds reading only when there's a book today", () => {
-    expect(dailyTasks(base).some(t => t.key === "reading")).toBe(false);
-    expect(dailyTasks({ ...base, book: { id: "b1", title: "Meditations" }, readingDone: true }).find(t => t.key === "reading"))
-      .toMatchObject({ href: "/read/b1", state: "done" });
-  });
-
   it("counts only non-optional tasks toward progress", () => {
-    const t = dailyTasks({ ...base, sessionDone: true, hasNews: true, unwind: true, book: { id: "b", title: "B" }, readingDone: false });
-    // session (done) + reading (todo) are real; news, unwind, games are optional
+    const t = dailyTasks({ ...base, sessionDone: true, hasNews: true, unwind: true, hasCards: true, dueCount: 2 });
+    // session (done) + flashcards (todo) are real; news, unwind, games are optional
     expect(taskProgress(t)).toEqual({ done: 1, total: 2 });
     expect(t.filter(x => x.state === "optional").map(x => x.key)).toEqual(["news", "unwind", "games"]);
   });

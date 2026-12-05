@@ -64,7 +64,7 @@ export function InstallCard() {
           {state === "ready" ? <InstallButton className="self-start" /> : <p className="text-[13px] text-muted">{installHelp(ua)}</p>}
         </>
       )}
-      <p className="text-[12.5px] text-muted">Lumen works offline once you&apos;ve opened it: your plan, library, flashcards, games and notes. AI picks, news and new links need a connection, and changes sync to your Drive when you&apos;re back online.</p>
+      <p className="text-[12.5px] text-muted">Lumen works offline once you&apos;ve opened it: your plan, flashcards, games, progress and notes. AI picks, news and new links need a connection, and changes sync to your Drive when you&apos;re back online.</p>
     </Card>
   );
 }

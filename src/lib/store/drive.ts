@@ -56,7 +56,7 @@ export class Drive {
     return id;
   }
 
-  /** "profile.json" lives in the Lumen folder; "Books/abc.json" in its Books folder. */
+  /** "profile.json" lives in the Lumen folder; "Sub/abc.json" in a subfolder of it. */
   private split(path: string): [string, string] {
     const i = path.lastIndexOf("/");
     return i < 0 ? ["", path] : [path.slice(0, i), path.slice(i + 1)];

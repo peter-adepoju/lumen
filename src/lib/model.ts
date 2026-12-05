@@ -23,7 +23,7 @@ export interface Profile {
   langLevels?: Record<string, "beginner" | "intermediate" | "advanced">;
 }
 
-export type SessionPart = "Warm-up" | "Learn" | "Practise" | "Reflect" | "News brief" | "Today's reading" | "Unwind picks" | "Games";
+export type SessionPart = "Warm-up" | "Learn" | "Practise" | "Reflect" | "News brief" | "Unwind picks" | "Games";
 
 export interface AiSettings { mode: "own" | "none"; key?: string; connectedAt?: number }
 
@@ -70,46 +70,6 @@ export interface SessionRecord { day: string; area: string; steps: string[]; min
 
 export interface Stats { streak: number; best: number; lastDay: string | null; lumens: number; sessions: SessionRecord[] }
 
-/* ---------- Books ---------- */
-/**
- * One real PDF page: its size in PDF points, and its words with their boxes
- * ([text, x, y from the top, width, height]) for selecting and highlighting.
- */
-export interface FixedPage { w: number; h: number; n: number; items: [string, number, number, number, number][] }
-/** In a fixed-layout book (a PDF), paras[i] is the text of pages[i], in the same order as its items. */
-export interface BookChapter { title: string; sub?: string; paras: string[]; pages?: FixedPage[] }
-/** The book's own look, from its publisher's stylesheet. Empty when it has none (Lumen's paper is used). */
-export interface BookLook { bg?: string; fg?: string; image?: string }
-/** A book in Lumen's reading format: plain paragraphs in chapters. Saved in the user's Drive as Books/<id>.json. */
-export interface BookDoc {
-  id: string; title: string; author: string; note?: string; chapters: BookChapter[];
-  /** "fixed": show the real pages (PDFs). Otherwise text flows into Lumen's pages. */
-  layout?: "fixed";
-  look?: BookLook;
-}
-export type Shelf = "active" | "reserve" | "finished";
-export interface LibraryEntry {
-  id: string; title: string; author: string;
-  source: "upload" | "gutenberg"; format: "epub" | "pdf" | "text";
-  cover?: string;          // a small data: image, or a public cover address
-  file?: string;           // the original upload, in the user's Drive (Books/<id>.epub)
-  gutenbergId?: number;
-  shelf: Shelf; words: number; addedAt: number; lastReadAt?: number;
-  at?: { page: number; total: number; pct: number; chapter: string };
-}
-/**
- * A highlight. In text books it's a range (s to e) of paragraph p in chapter ch.
- * In PDFs it's boxes on page `page`, each [x, y, width, height] as fractions of the page.
- */
-export type Highlight = { id: string; group?: string; ch: number; p: number; s: number; e: number; color: string; note: string; text: string; at: number; page: number; rects?: [number, number, number, number][] };
-export type PageNote = { id: string; ch: number; p: number; text: string; at: number; page: number };
-/** Where the reader is in one book, and everything they marked in it. */
-export interface ReadingState {
-  ch: number; p: number; hl: Highlight[]; notes: PageNote[]; bookmarks: { id: string; ch: number; p: number; at: number; text: string }[];
-  day: string | null; todayFrom: number | null; readToday: number[];
-  at?: { page: number; total: number; pct: number; chapter: string };
-}
-export type ReaderSettings = Record<string, string | number | boolean>;
 
 /* ---------- Practice ---------- */
 export type Grade = "again" | "hard" | "good" | "easy";
@@ -178,9 +138,6 @@ export interface Docs {
   progress: Record<string, Progress>;
   journal: JournalEntry[];
   stats: Stats;
-  library: LibraryEntry[];
-  reading: Record<string, ReadingState>;
-  readerSettings: ReaderSettings;
   cards: Card[];
   drills: DrillScore[];
   news: NewsSet[];
@@ -190,12 +147,9 @@ export interface Docs {
   saved: SavedLink[];
   activity: Activity[];
   interests: InterestsState;
-  dailyReading: DailyReading;
   watches: Record<string, WatchStat>;
   youtube: YouTubeState;
 }
-/** Today's reading per book (a whole chapter, section or theme), and the theme splits the AI made for long chapters. */
-export interface DailyReading { plans: Record<string, import("./books/daily").DailyPlan>; themes: Record<string, Record<number, import("./books/daily").ThemeCut[]>> }
 export type DocName = keyof Docs;
 
 export const CATEGORY_NAME: Record<Category, string> = {
@@ -217,7 +171,7 @@ export const PLAN_MODES: { mode: PlanMode; hint: string }[] = [
   { mode: "Same focus every day", hint: "Best for one big goal, like an exam" },
   { mode: "I choose each day", hint: "A short menu every morning; Lumen still suggests one" },
 ];
-export const SESSION_PARTS: SessionPart[] = ["Warm-up", "Learn", "Practise", "Reflect", "News brief", "Today's reading", "Unwind picks", "Games"];
+export const SESSION_PARTS: SessionPart[] = ["Warm-up", "Learn", "Practise", "Reflect", "News brief", "Unwind picks", "Games"];
 
 export function slug(name: string): string {
   return name.toLowerCase().normalize("NFKD").replace(/[^\w\s-]/g, "").trim().replace(/\s+/g, "-").slice(0, 60) || "area";

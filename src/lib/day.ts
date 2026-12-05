@@ -13,8 +13,6 @@ export interface DayInput {
   sessionSteps: string[];               // the enabled session steps, for the detail line
   dueCount: number;                     // flashcards due today
   hasCards: boolean;                    // the user has any flashcards at all
-  book: { id: string; title: string } | null; // today's book, if any
-  readingDone: boolean;                 // they've read today
   hasNews: boolean;                     // they follow any news topic
   unwind: boolean;                      // it's an Unwind day
 }
@@ -29,10 +27,6 @@ export function dailyTasks(i: DayInput): DayTask[] {
   } else if (i.focusName) {
     out.push({ key: "session", label: "Today's session", href: i.sessionDone ? "/learn" : "/session", state: i.sessionDone ? "done" : "todo",
       detail: i.sessionDone ? "Done for today" : [i.focusName, i.sessionSteps.join(", ")].filter(Boolean).join(" · ") });
-  }
-
-  if (i.steps["Today's reading"] && i.book) {
-    out.push({ key: "reading", label: "Today's reading", href: `/read/${i.book.id}`, state: i.readingDone ? "done" : "todo", detail: i.book.title });
   }
 
   if (i.steps["Practise"] && i.hasCards) {

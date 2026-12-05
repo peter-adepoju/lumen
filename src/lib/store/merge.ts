@@ -21,7 +21,7 @@ export function isEnvelope(x: unknown): x is Envelope {
 
 /**
  * When a device first joins an account's Drive: the account's own setup (areas, AI key,
- * news sources, reader settings) comes from Drive if it's there; for everything else the
+ * news sources) comes from Drive if it's there; for everything else the
  * newer copy wins; anything only on the device is uploaded. Returns what to do with one document.
  */
 export function joinChoice<T>(isSetup: boolean, local: Envelope<T> | null | undefined, remote: Envelope<T> | null | undefined): "take-remote" | "upload" | "keep" {

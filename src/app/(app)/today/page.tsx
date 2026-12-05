@@ -8,7 +8,6 @@ import { currentStreak, level } from "@/lib/stats";
 import { today } from "@/lib/recs";
 import { Card, Chip, cn, Pill, SectionTitle } from "@/components/ui";
 import { SyncDot } from "@/components/sync-dot";
-import { TodaysReading } from "@/components/books";
 import { LightOrb, useLight } from "@/components/light";
 import { NewsBrief } from "@/components/news";
 import { LanguageFilms, UnwindList } from "@/components/unwind";
@@ -18,7 +17,6 @@ import { unwindTime } from "@/lib/practice-ai";
 import { TodayTasks } from "@/components/today-tasks";
 import { dailyTasks } from "@/lib/day";
 import { dueCards } from "@/lib/practice";
-import { todaysBook } from "@/lib/books/library";
 
 export default function Today() {
   const s = useStore();
@@ -44,9 +42,6 @@ export default function Today() {
 
   // Everything to do today, from across the app, gathered into one checklist.
   const cards = s.get("cards") ?? [];
-  const reading = s.get("reading") ?? {};
-  const book = todaysBook(s.get("library"), day);
-  const readingDone = !!(book && reading[book.id]?.day === day && (reading[book.id]?.readToday?.length ?? 0) > 0);
   const tasks = dailyTasks({
     steps: p.steps,
     reviewDay: isReviewDay(now),
@@ -56,8 +51,6 @@ export default function Today() {
     sessionSteps: (["Warm-up", "Learn", "Practise", "Reflect"] as const).filter(x => p.steps[x]),
     dueCount: dueCards(cards, day).length,
     hasCards: cards.length > 0,
-    book: book ? { id: book.id, title: book.title } : null,
-    readingDone,
     hasNews: news.length > 0,
     unwind: unwindTime(now, streak),
   });
@@ -135,7 +128,6 @@ export default function Today() {
         </div>
 
         <aside className="flex flex-col gap-3.5 lg:sticky lg:top-24">
-          {p.steps["Today's reading"] && <TodaysReading compact />}
           {ai?.mode !== "own" && (
             <Card className="flex items-center justify-between gap-3 lg:flex-col lg:items-start">
               <p className="text-[13.5px]"><span className="font-medium">Connect your free AI</span><br /><span className="text-muted">Picks, feedback and summaries need your own Gemini key.</span></p>

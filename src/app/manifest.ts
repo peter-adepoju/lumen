@@ -13,7 +13,7 @@ export default function manifest(): MetadataRoute.Manifest {
     launch_handler: { client_mode: "focus-existing" },
     background_color: "#F7F5F0",
     theme_color: "#F7F5F0",
-    categories: ["education", "productivity", "books"],
+    categories: ["education", "productivity"],
     icons: [
       { src: "/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
       { src: "/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
@@ -22,7 +22,7 @@ export default function manifest(): MetadataRoute.Manifest {
     ],
     // Shown in the install window on computers (wide) and phones (narrow).
     screenshots: [
-      { src: "/screenshots/today-wide.png", sizes: "1280x800", type: "image/png", form_factor: "wide", label: "Today: your focus, reading and week" },
+      { src: "/screenshots/today-wide.png", sizes: "1280x800", type: "image/png", form_factor: "wide", label: "Today: your focus and your week" },
       { src: "/screenshots/today-narrow.png", sizes: "780x1688", type: "image/png", form_factor: "narrow", label: "Today on your phone" },
     ],
     // Share a page to Lumen from your phone: it lands in Saved.
@@ -30,7 +30,7 @@ export default function manifest(): MetadataRoute.Manifest {
     shortcuts: [
       { name: "Today's session", url: "/session" },
       { name: "Saved", url: "/saved" },
-      { name: "Library", url: "/library" },
+      { name: "News", url: "/news" },
       { name: "Practice", url: "/practice" },
     ],
   };

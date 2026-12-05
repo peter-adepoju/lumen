@@ -27,17 +27,6 @@ export async function makeCards(key: string, area: Area, p: Profile, n = 10, hav
   return (Array.isArray(cards) ? cards : []).filter(c => c && typeof c.front === "string" && typeof c.back === "string" && c.front.trim() && c.back.trim()).slice(0, n);
 }
 
-/** Turns a book highlight into a question that tests recall of its idea. */
-export async function cardFromHighlight(key: string | undefined, text: string, book: string, note?: string): Promise<{ front: string; back: string }> {
-  if (key) {
-    try {
-      const c = await generateJson<{ front: string; back: string }>(key, `Turn this passage the reader highlighted in "${book}" into one flashcard that tests whether they remember its idea (not its exact words). Passage: """${text.slice(0, 1200)}"""${note ? ` Their note: "${note.slice(0, 300)}".` : ""}\nReply with JSON only: {"front": "a short question", "back": "a short answer"}`);
-      if (c?.front && c?.back) return c;
-    } catch {}
-  }
-  return { front: `From “${book}”: what was this passage about?${note ? ` (Your note: ${note})` : ""}`, back: text };
-}
-
 const STATUSES: NewsStatus[] = ["Confirmed", "Reported", "Rumour", "Fixture", "Research"];
 
 export function newsPrompt(topic: string, sources: string[], blocked: Block[], day: string): string {

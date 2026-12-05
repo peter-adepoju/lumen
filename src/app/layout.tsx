@@ -26,7 +26,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en">
       <body className="min-h-dvh">
         {children}
-        {/* The one player, above every page (the reader included), so music and videos keep playing as you move around. */}
+        {/* The one player, above every page, so music and videos keep playing as you move around. */}
         <Suspense fallback={null}><Stage /></Suspense>
       </body>
     </html>

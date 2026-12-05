@@ -7,7 +7,7 @@ export interface WeekSummary {
   days: number; sessions: number; minutes: number;
   areas: { area: string; sessions: number }[];
   drills: number; quizzes: { right: number; out: number };
-  highlights: number; finished: number;
+  cards: number;
   picksDone: number;
 }
 
@@ -21,7 +21,6 @@ export function weekSummary(d: Partial<Docs>, day: string): WeekSummary {
   sessions.forEach(s => byArea.set(s.area, (byArea.get(s.area) ?? 0) + 1));
   const drills = (d.drills ?? []).filter(x => inWeek(x.day));
   const qs = drills.filter(x => x.kind === "quiz");
-  const reading = Object.values(d.reading ?? {});
   return {
     from, to: day,
     days: new Set(sessions.map(s => s.day)).size,
@@ -30,8 +29,7 @@ export function weekSummary(d: Partial<Docs>, day: string): WeekSummary {
     areas: [...byArea.entries()].map(([area, n]) => ({ area, sessions: n })).sort((a, b) => b.sessions - a.sessions),
     drills: drills.length - qs.length,
     quizzes: { right: qs.reduce((n, q) => n + q.score, 0), out: qs.reduce((n, q) => n + (q.out ?? 0), 0) },
-    highlights: reading.reduce((n, r) => n + (r?.hl ?? []).filter(h => atIn(h.at)).length, 0),
-    finished: (d.library ?? []).filter(b => b.shelf === "finished" && atIn(b.lastReadAt)).length,
+    cards: (d.cards ?? []).filter(c => atIn(c.created)).length,
     picksDone: Object.values(d.progress ?? {}).filter(p => p.done && atIn(p.at)).length,
   };
 }

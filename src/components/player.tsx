@@ -247,7 +247,7 @@ export function Stage() {
   const wide = useMedia("(min-width: 1024px)");
   const insets = useViewportInsets();
   const path = usePathname();
-  // Pages with Lumen's tab bar at the bottom (not the reader, setup or the public pages).
+  // Pages with Lumen's tab bar at the bottom (not setup or the public pages).
   const tabBar = !/^\/(read|setup|about|privacy|terms)(\/|$)/.test(path) && path !== "/";
   const [corner, setCorner] = useState<"br" | "bl" | "tr" | "tl">(() => { try { return (localStorage.getItem("lumen:mini-corner") as "br") || "br"; } catch { return "br"; } });
   const [drag, setDrag] = useState<{ x: number; y: number; dx: number; dy: number } | null>(null);

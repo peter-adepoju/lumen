@@ -89,7 +89,7 @@ function SetupFlow() {
       <div className="flex max-w-[360px] flex-col items-center gap-4 text-center">
         <div className="orb size-12" aria-hidden />
         <p className="font-display text-[26px] leading-tight">Looking for your Lumen</p>
-        <p className="text-[14px] text-muted" role="status">Checking your Google Drive. If you&apos;ve used Lumen on another device, your areas, key, library and progress come back here.</p>
+        <p className="text-[14px] text-muted" role="status">Checking your Google Drive. If you&apos;ve used Lumen on another device, your areas, key and progress come back here.</p>
       </div>
     </main>
   );
@@ -130,7 +130,7 @@ function SetupFlow() {
           <Intro title="Your Lumen, on your own Google account" text="Lumen runs on your own tools. Your data is saved in your Google Drive, and the AI uses your own free Gemini allowance. Already use Lumen on another device? Sign in with the same Google account and everything comes back." />
           <Card className="flex flex-col gap-3.5">
             {[
-              ["Your Google Drive", "Books, notes, highlights, progress and what Lumen learns about you go into a Lumen folder in your Drive. Lumen can\u2019t see your other files."],
+              ["Your Google Drive", "Your plan, notes, progress and what Lumen learns about you go into a Lumen folder in your Drive. Lumen can\u2019t see your other files."],
               ["Your own AI", "Next, you\u2019ll connect a free Gemini key. It takes about a minute."],
               ["Works offline", "A copy stays on this device and syncs to Drive when you\u2019re back online."],
             ].map(([t, d]) => (
