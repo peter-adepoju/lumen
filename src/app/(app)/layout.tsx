@@ -2,6 +2,7 @@
 import { useEffect, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { BottomNav, SiteFooter, SiteHeader } from "@/components/nav";
+import { startLifeOs } from "@/lib/lifeos";
 import { store, useStore } from "@/lib/store/store";
 import { useTheme } from "@/lib/theme";
 import { useReminder, useServiceWorker } from "@/components/pwa";
@@ -19,7 +20,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
   useServiceWorker();
   useReminder();
   usePlaylistWatch();
-  useEffect(() => { store.init().then(() => { if (!store.get("profile")) router.replace("/setup"); }); }, [router]);
+  useEffect(() => { store.init().then(() => { if (!store.get("profile")) router.replace("/setup"); else startLifeOs(); }); }, [router]);
   if (!s.loaded || !s.get("profile")) return <main className="grid min-h-dvh place-items-center"><div className="orb size-12" aria-label="Loading" /></main>;
   return (
     <div className="flex min-h-dvh flex-col">

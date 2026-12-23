@@ -9,6 +9,7 @@ import { KeyForm } from "@/components/key-form";
 import { NewsSources } from "@/components/news";
 import { InstallCard, ReminderCard } from "@/components/reminder";
 import { InterestNotice } from "@/components/interests";
+import { LifeOsCard } from "@/components/lifeos-card";
 import { YouTubeCard } from "@/components/youtube-sync";
 import Link from "next/link";
 import { SyncDot } from "@/components/sync-dot";
@@ -141,6 +142,8 @@ export default function You() {
       </Card>
 
       <InterestNotice manual />
+
+      <LifeOsCard />
 
       <ReminderCard p={p} />
 
